@@ -1,0 +1,36 @@
+--[[pod_format="raw"]]
+title = "dcity"
+
+_init = function()
+    gui = create_gui{
+        x = 0, y = 28, width = 300, height = 200-28
+    }
+
+    content = gui:attach{
+        x = 0, y = 0, width = 300, height = 400,
+        draw = function(self)
+            print([[
+This is Dingocity.
+
+Est. 2025
+Thanks to our generous benefactors, 
+we are slowly developing new and
+exciting features for the city.
+Please stay tuned.
+            ]], 10, 10)
+        end
+    }
+
+    gui:attach_scrollbars()
+end
+
+function _update()
+    local w, h = page_size()
+    gui.width = w
+    gui.height = h
+    gui:update_all()
+end
+
+function _draw()
+    gui:draw_all()
+end
